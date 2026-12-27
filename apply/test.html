@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>문자 창 시험</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#14264a;line-height:1.45;padding:20px;max-width:560px;margin:0 auto;word-break:keep-all}
+h1{font-size:24px}
+p{margin:6px 0 16px;font-size:16px}
+a{display:flex;justify-content:space-between;align-items:center;background:#17345f;color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:12px;padding:15px 18px;margin-bottom:10px}
+a span{font-size:16px}
+small{display:block;font-size:13px;color:#4f6480;overflow-wrap:anywhere;margin-top:14px}
+</style></head><body>
+<h1>문자 창 시험</h1>
+<p>1번부터 차례로 눌러 보고, 다 누른 뒤 이 화면을 캡처해 주세요. 문자는 전송하지 않아도 됩니다.</p>
+<div id="list"></div>
+<small id="info"></small>
+<script>
+const NUM = '01071113895';
+const BODY = encodeURIComponent('[시험] 문자 창 열기\n둘째 줄');
+const links = [
+  `sms:${NUM}`,
+  `sms:${NUM}?body=${BODY}`,
+  `sms:${NUM}&body=${BODY}`,
+  `smsto:${NUM}?body=${BODY}`,
+  `intent:${NUM}?body=${BODY}#Intent;scheme=smsto;action=android.intent.action.SENDTO;end`,
+  `tel:${NUM}`,
+];
+const names = ['번호만', '문자 A', '문자 B', '문자 C', '문자 D', '전화'];
+let current = null;
+links.forEach((href, i) => {
+  const a = document.createElement('a');
+  const state = document.createElement('span');
+  a.href = href;
+  a.append(`${i + 1}. ${names[i]}`, state);
+  a.addEventListener('click', () => {
+    current = state;
+    state.textContent = '확인 중';
+    setTimeout(() => { if (state.textContent === '확인 중') state.textContent = '안 열림'; }, 3000);
+  });
+  document.getElementById('list').append(a);
+});
+// 다른 앱이 뜨면 이 화면이 가려지거나 초점을 잃는다
+const opened = () => { if (current) { current.textContent = '열림'; current = null; } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) opened(); });
+addEventListener('blur', opened);
+document.getElementById('info').textContent = navigator.userAgent;
+</script>
+</body></html>
