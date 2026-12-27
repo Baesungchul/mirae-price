@@ -20,6 +20,10 @@ fieldset{border:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 input[type=text],input[type=date]{width:100%;height:54px;border:1.5px solid #8b8d96;border-radius:10px;padding:0 14px;font:inherit;font-size:18px;background:#fff;color:inherit;-webkit-appearance:none;appearance:none}
 :focus-visible{outline:3px solid #f7a357;outline-offset:2px}
+.dates>div{min-width:0}
+.dates label{font-size:15px;margin-bottom:5px}
+.dates input[type=date]{min-width:0;padding:0 10px;font-size:16px}
+@media(max-width:359px){.dates{grid-template-columns:1fr}}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts label{position:relative;margin:0;cursor:pointer}
 .opts input{position:absolute;opacity:0;inset:0}
@@ -61,7 +65,13 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
     <p class="hint">1WAY 기준 · 거실형도 같은 가격</p>
     <p class="err" id="e-cnt" role="alert"></p>
   </fieldset>
-  <div class="f"><label for="date">희망 날짜</label><input type="date" id="date"><p class="hint">비워 두면 상담 후 정합니다 · 일요일 휴무</p><p class="err" id="e-date" role="alert"></p></div>
+  <fieldset class="f"><legend>희망 날짜</legend>
+    <div class="two dates">
+      <div><label for="date1">1지망</label><input type="date" id="date1"></div>
+      <div><label for="date2">2지망</label><input type="date" id="date2"></div>
+    </div>
+    <p class="hint">비워 두면 상담 후 정합니다 · 일요일 휴무</p><p class="err" id="e-date" role="alert"></p>
+  </fieldset>
   <button class="go" type="submit">신청 문자 보내기</button>
   <p class="after">문자 창이 열리면 전송을 눌러 주세요</p>
 </form>
@@ -81,29 +91,44 @@ const APT = '지제더샵센트럴파크 3단지';
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const now = new Date();
-$('date').min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+$('date1').min = $('date2').min = today;
 
 function parseDate(v) {
   const [y, m, d] = v.split('-').map(Number);
   return new Date(y, m - 1, d);
 }
 
+function dateError(v) {
+  if (!v) return '';
+  if (v < today) return '오늘 이후 날짜를 골라 주세요';
+  return parseDate(v).getDay() === 0 ? '일요일은 휴무입니다. 다른 날짜를 골라 주세요' : '';
+}
+
+function dateText(v) {
+  const d = parseDate(v);
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`;
+}
+
 function check() {
   const dong = $('dong').value.trim().replace(/동$/, '');
   const ho = $('ho').value.trim().replace(/호$/, '');
   const cnt = document.querySelector('[name=cnt]:checked');
-  const date = $('date').value;
-  const day = date ? parseDate(date) : null;
+  const d1 = $('date1').value;
+  const d2 = $('date2').value;
+  const err1 = dateError(d1);
+  const err2 = dateError(d2) || (d1 && d1 === d2 ? '1지망과 다른 날짜를 골라 주세요' : '');
   const errors = [
     ['dong', dong && ho ? '' : '동과 호수를 적어 주세요', dong ? $('ho') : $('dong')],
     ['cnt', cnt ? '' : '대수를 골라 주세요', document.querySelector('[name=cnt]')],
-    ['date', !day ? '' : date < $('date').min ? '오늘 이후 날짜를 골라 주세요' : day.getDay() === 0 ? '일요일은 휴무입니다. 다른 날짜를 골라 주세요' : '', $('date')],
+    ['date', err1 || err2, err1 ? $('date1') : $('date2')],
   ];
   errors.forEach(([id, text]) => { $('e-' + id).textContent = text; });
   const first = errors.find(e => e[1]);
   if (first) { first[2].focus(); return null; }
-  const when = day ? `${day.getMonth() + 1}월 ${day.getDate()}일 (${'일월화수목금토'[day.getDay()]})` : '상담 후 결정';
-  return `[공동구매 신청]\n아파트: ${APT}\n동호수: ${dong}동 ${ho}호\n에어컨: 천장형 ${cnt.value}\n희망 날짜: ${when}`;
+  const dates = [d1, d2].filter(Boolean);
+  const when = dates.length ? dates.map((d, i) => `희망 ${i + 1}지망: ${dateText(d)}`).join('\n') : '희망 날짜: 상담 후 결정';
+  return `[공동구매 신청]\n아파트: ${APT}\n동호수: ${dong}동 ${ho}호\n에어컨: 천장형 ${cnt.value}\n${when}`;
 }
 
 $('form').addEventListener('submit', e => {
