@@ -40,6 +40,7 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 .go{background:#f7a357;color:#26272b}
 .sec{background:#e6e6ea;color:#26272b;font-size:17px;padding:14px 10px;margin-top:10px}
 .after{text-align:center;font-size:15px;color:#5b5d66;margin-top:10px}
+.done h2:focus{outline:0}
 .done h2{font-size:22px;margin-bottom:6px}
 .done pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f1f3;border-radius:10px;padding:14px 16px;margin:16px 0}
 [hidden]{display:none!important}
@@ -77,17 +78,24 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 </form>
 
 <div class="done" id="done" hidden>
-  <h2 id="done-h" tabindex="-1">문자 창에서 전송을 눌러 주세요</h2>
-  <p>전송해야 신청이 접수됩니다.</p>
+  <h2 id="done-h" tabindex="-1"></h2>
+  <p id="done-p"></p>
   <pre id="msg"></pre>
-  <a class="btn go" id="sms" href="sms:01071113895">문자 창 다시 열기</a>
+  <a class="btn go" id="sms" href="sms:01071113895">문자 창 열기</a>
+  <a class="btn sec" id="sms2" href="sms:01071113895" hidden>다른 방법으로 문자 열기</a>
   <button class="sec" type="button" id="copy">신청 내용 복사</button>
+  <a class="btn sec" id="tel" href="tel:01071113895">전화로 신청하기</a>
   <button class="sec" type="button" id="back">내용 고치기</button>
   <p class="after">문자가 안 열리면 내용을 복사해<br><b>010-7111-3895</b>로 보내 주세요</p>
 </div>
 </div>
 <script>
 const APT = '지제더샵센트럴파크 3단지';
+const PHONE = '01071113895';
+const ANDROID = /Android/i.test(navigator.userAgent);
+const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const MOBILE = ANDROID || IOS;
+let timer;
 const LAST_DAY = '2027-02-28';
 const HOLIDAYS = ['2027-02-06', '2027-02-07', '2027-02-08']; // 설 연휴
 const $ = id => document.getElementById(id);
@@ -135,27 +143,49 @@ function check() {
   return `[공동구매 신청]\n아파트: ${APT}\n동호수: ${dong}동 ${ho}호\n에어컨: 천장형 ${cnt.value}\n${when}`;
 }
 
+function showGuide(title, text) {
+  $('done-h').textContent = title;
+  $('done-p').textContent = text;
+  $('done-h').focus({ preventScroll: true });
+}
+
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   const text = check();
   if (!text) return;
-  // "?&body=" 형식은 아이폰과 안드로이드에서 모두 본문이 채워진다
-  const href = 'sms:01071113895?&body=' + encodeURIComponent(text);
+  const body = encodeURIComponent(text);
   $('msg').textContent = text;
-  $('sms').href = href;
+  // 아이폰은 "&body=", 안드로이드는 "?body=" 형식에서 본문이 채워진다
+  $('sms').href = `sms:${PHONE}${IOS ? '&' : '?'}body=${body}`;
+  // sms: 링크를 막는 안드로이드 앱 안 브라우저용
+  $('sms2').href = `intent:${PHONE}?body=${body}#Intent;scheme=smsto;action=android.intent.action.SENDTO;end`;
+  $('sms').hidden = $('tel').hidden = !MOBILE;
+  $('sms2').hidden = !ANDROID;
+  $('copy').textContent = '신청 내용 복사';
   $('form').hidden = true;
   $('done').hidden = false;
   scrollTo(0, 0);
-  $('done-h').focus();
-  location.href = href;
+  if (!MOBILE) {
+    showGuide('휴대폰에서 신청해 주세요', '컴퓨터에서는 문자 창이 열리지 않습니다.');
+    return;
+  }
+  showGuide('문자 창에서 전송을 눌러 주세요', '전송해야 신청이 접수됩니다.');
+  location.href = $('sms').href;
+  // 문자 앱으로 넘어가면 화면이 가려진다. 그대로 보이면 열리지 않은 것이다
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (!document.hidden) showGuide('문자 창이 안 열렸나요?', '아래 버튼을 차례로 눌러 보세요. 전송해야 신청이 접수됩니다.');
+  }, 2500);
 });
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); });
 
 $('form').addEventListener('input', e => {
   const err = e.target.closest('.f').querySelector('.err');
   if (err) err.textContent = '';
 });
 
-$('back').addEventListener('click', () => { $('done').hidden = true; $('form').hidden = false; });
+$('back').addEventListener('click', () => { clearTimeout(timer); $('done').hidden = true; $('form').hidden = false; });
 
 $('copy').addEventListener('click', async () => {
   try {
