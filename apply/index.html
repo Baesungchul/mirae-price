@@ -27,15 +27,11 @@ input[type=text],input[type=date]{width:100%;height:54px;border:1.5px solid #8b8
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opts label{position:relative;margin:0;cursor:pointer}
 .opts input{position:absolute;opacity:0;inset:0}
-.opts span{display:flex;justify-content:space-between;align-items:center;min-height:64px;border:1.5px solid #8b8d96;border-radius:10px;padding:0 14px;font-size:17px}
+.opts span{display:flex;justify-content:space-between;align-items:center;min-height:56px;border:1.5px solid #8b8d96;border-radius:10px;padding:0 14px;font-size:17px}
 .opts b{color:#b84f08;font-weight:900}
-.opts em{font-style:normal;text-align:right;line-height:1.2}
-.opts em b{display:block;font-size:22px}
-.opts s{font-size:14px;font-weight:500;color:#5b5d66}
 .opts .w{grid-column:1/-1}
 .opts input:checked+span{border-color:#303136;background:#303136;color:#fff}
 .opts input:checked+span b{color:#f7a357}
-.opts input:checked+span s{color:#d5d6db}
 .opts input:focus-visible+span{outline:3px solid #f7a357;outline-offset:2px}
 .hint{font-size:14px;color:#5b5d66;margin-top:7px}
 .err{color:#b3261e;font-weight:700;font-size:15px;margin-top:7px}
@@ -62,10 +58,10 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
   </div>
   <fieldset class="f"><legend>에어컨 대수</legend>
     <div class="opts">
-      <label><input type="radio" name="cnt" value="1대 (6만원)"><span>1대 <em><s>8만원</s><b>6만원</b></em></span></label>
-      <label><input type="radio" name="cnt" value="2대 (12만원)"><span>2대 <em><s>15만원</s><b>12만원</b></em></span></label>
-      <label><input type="radio" name="cnt" value="3대 (16만원)"><span>3대 <em><s>22만원</s><b>16만원</b></em></span></label>
-      <label><input type="radio" name="cnt" value="4대 (20만원)"><span>4대 <em><s>28만원</s><b>20만원</b></em></span></label>
+      <label><input type="radio" name="cnt" value="1대 (6만원)"><span>1대 <b>6만원</b></span></label>
+      <label><input type="radio" name="cnt" value="2대 (12만원)"><span>2대 <b>12만원</b></span></label>
+      <label><input type="radio" name="cnt" value="3대 (16만원)"><span>3대 <b>16만원</b></span></label>
+      <label><input type="radio" name="cnt" value="4대 (20만원)"><span>4대 <b>20만원</b></span></label>
       <label class="w"><input type="radio" name="cnt" value="5대 이상 (상담)"><span>5대 이상 <b>상담</b></span></label>
     </div>
     <p class="hint">1WAY 기준, 거실형도 동일 가격</p>
