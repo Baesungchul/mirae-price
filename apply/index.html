@@ -44,7 +44,7 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 .done pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f1f3;border-radius:10px;padding:14px 16px;margin:16px 0}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
-<header><p>지제더샵센트럴파크 3단지 공동구매</p><h1>천장형 에어컨 청소 신청</h1><div class="dl">신청 마감 2027년 2월 28일</div></header>
+<header><p>지제더샵센트럴파크 3단지 공동구매</p><h1>천장형 에어컨 청소 신청</h1><div class="dl">2027년 2월 28일 작업까지 할인</div></header>
 
 <form id="form" novalidate>
   <div class="f">
@@ -62,7 +62,7 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
       <label><input type="radio" name="cnt" value="4대 (22만원)"><span>4대 <b>22만원</b></span></label>
       <label class="w"><input type="radio" name="cnt" value="5대 이상 (상담)"><span>5대 이상 <b>상담</b></span></label>
     </div>
-    <p class="hint">1WAY 기준 · 거실형도 같은 가격</p>
+    <p class="hint">1WAY 기준, 거실형도 동일 가격</p>
     <p class="err" id="e-cnt" role="alert"></p>
   </fieldset>
   <fieldset class="f"><legend>희망 날짜</legend>
@@ -88,11 +88,13 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 </div>
 <script>
 const APT = '지제더샵센트럴파크 3단지';
+const LAST_DAY = '2027-02-28';
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 $('date1').min = $('date2').min = today;
+$('date1').max = $('date2').max = LAST_DAY;
 
 function parseDate(v) {
   const [y, m, d] = v.split('-').map(Number);
@@ -102,6 +104,7 @@ function parseDate(v) {
 function dateError(v) {
   if (!v) return '';
   if (v < today) return '오늘 이후 날짜를 골라 주세요';
+  if (v > LAST_DAY) return '2월 28일까지의 날짜를 골라 주세요';
   return parseDate(v).getDay() === 0 ? '일요일은 휴무입니다. 다른 날짜를 골라 주세요' : '';
 }
 
