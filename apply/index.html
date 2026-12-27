@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>천장형 에어컨 청소 공동구매 신청 | 미래솔루션</title>
+<meta name="description" content="지제더샵센트럴파크 3단지 천장형 에어컨 청소 공동구매 신청. 미래솔루션 010-7111-3895">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#f1f1f3;color:#26272b;line-height:1.45;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;background:#fff;min-height:100vh}
+header{background:#303136;color:#fff;padding:26px 20px 24px}
+header p{color:#f7a357;font-weight:700;font-size:16px}
+h1{font-size:28px;font-weight:900;letter-spacing:-.5px}
+.dl{font-size:16px;margin-top:4px}
+form,.done{padding:22px 20px 32px}
+label,legend{display:block;font-weight:800;font-size:17px;margin-bottom:8px}
+fieldset{border:0}
+.f{margin-bottom:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=date]{width:100%;height:54px;border:1.5px solid #8b8d96;border-radius:10px;padding:0 14px;font:inherit;font-size:18px;background:#fff;color:inherit;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid #f7a357;outline-offset:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{position:relative;margin:0;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:flex;justify-content:space-between;align-items:center;min-height:56px;border:1.5px solid #8b8d96;border-radius:10px;padding:0 14px;font-size:17px}
+.opts b{color:#b84f08;font-weight:900}
+.opts .w{grid-column:1/-1}
+.opts input:checked+span{border-color:#303136;background:#303136;color:#fff}
+.opts input:checked+span b{color:#f7a357}
+.opts input:focus-visible+span{outline:3px solid #f7a357;outline-offset:2px}
+.hint{font-size:14px;color:#5b5d66;margin-top:7px}
+.err{color:#b3261e;font-weight:700;font-size:15px;margin-top:7px}
+.err:empty{display:none}
+button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;font-weight:900;font-size:19px;padding:17px 10px;text-align:center;text-decoration:none;cursor:pointer}
+.go{background:#f7a357;color:#26272b}
+.sec{background:#e6e6ea;color:#26272b;font-size:17px;padding:14px 10px;margin-top:10px}
+.after{text-align:center;font-size:15px;color:#5b5d66;margin-top:10px}
+.done h2{font-size:22px;margin-bottom:6px}
+.done pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f1f3;border-radius:10px;padding:14px 16px;margin:16px 0}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<header><p>지제더샵센트럴파크 3단지 공동구매</p><h1>천장형 에어컨 청소 신청</h1><div class="dl">신청 마감 2027년 2월 28일</div></header>
+
+<form id="form" novalidate>
+  <div class="f">
+    <div class="two">
+      <div><label for="dong">동</label><input type="text" id="dong" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+      <div><label for="ho">호수</label><input type="text" id="ho" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+    </div>
+    <p class="err" id="e-dong" role="alert"></p>
+  </div>
+  <fieldset class="f"><legend>에어컨 대수</legend>
+    <div class="opts">
+      <label><input type="radio" name="cnt" value="1대 (6만원)"><span>1대 <b>6만원</b></span></label>
+      <label><input type="radio" name="cnt" value="2대 (12만원)"><span>2대 <b>12만원</b></span></label>
+      <label><input type="radio" name="cnt" value="3대 (17만원)"><span>3대 <b>17만원</b></span></label>
+      <label><input type="radio" name="cnt" value="4대 (22만원)"><span>4대 <b>22만원</b></span></label>
+      <label class="w"><input type="radio" name="cnt" value="5대 이상 (상담)"><span>5대 이상 <b>상담</b></span></label>
+    </div>
+    <p class="hint">1WAY 기준 · 거실형, 고층은 추가 요금이 생길 수 있습니다</p>
+    <p class="err" id="e-cnt" role="alert"></p>
+  </fieldset>
+  <div class="f"><label for="date">희망 날짜</label><input type="date" id="date"><p class="hint">비워 두면 상담 후 정합니다 · 일요일 휴무</p><p class="err" id="e-date" role="alert"></p></div>
+  <button class="go" type="submit">신청 문자 보내기</button>
+  <p class="after">문자 창이 열리면 전송을 눌러 주세요</p>
+</form>
+
+<div class="done" id="done" hidden>
+  <h2 id="done-h" tabindex="-1">문자 창에서 전송을 눌러 주세요</h2>
+  <p>전송해야 신청이 접수됩니다.</p>
+  <pre id="msg"></pre>
+  <a class="btn go" id="sms" href="sms:01071113895">문자 창 다시 열기</a>
+  <button class="sec" type="button" id="copy">신청 내용 복사</button>
+  <button class="sec" type="button" id="back">내용 고치기</button>
+  <p class="after">문자가 안 열리면 내용을 복사해<br><b>010-7111-3895</b>로 보내 주세요</p>
+</div>
+</div>
+<script>
+const APT = '지제더샵센트럴파크 3단지';
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const now = new Date();
+$('date').min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+function parseDate(v) {
+  const [y, m, d] = v.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+function check() {
+  const dong = $('dong').value.trim().replace(/동$/, '');
+  const ho = $('ho').value.trim().replace(/호$/, '');
+  const cnt = document.querySelector('[name=cnt]:checked');
+  const date = $('date').value;
+  const day = date ? parseDate(date) : null;
+  const errors = [
+    ['dong', dong && ho ? '' : '동과 호수를 적어 주세요', dong ? $('ho') : $('dong')],
+    ['cnt', cnt ? '' : '대수를 골라 주세요', document.querySelector('[name=cnt]')],
+    ['date', !day ? '' : date < $('date').min ? '오늘 이후 날짜를 골라 주세요' : day.getDay() === 0 ? '일요일은 휴무입니다. 다른 날짜를 골라 주세요' : '', $('date')],
+  ];
+  errors.forEach(([id, text]) => { $('e-' + id).textContent = text; });
+  const first = errors.find(e => e[1]);
+  if (first) { first[2].focus(); return null; }
+  const when = day ? `${day.getMonth() + 1}월 ${day.getDate()}일 (${'일월화수목금토'[day.getDay()]})` : '상담 후 결정';
+  return `[공동구매 신청]\n아파트: ${APT}\n동호수: ${dong}동 ${ho}호\n에어컨: 천장형 ${cnt.value}\n희망 날짜: ${when}`;
+}
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = check();
+  if (!text) return;
+  // "?&body=" 형식은 아이폰과 안드로이드에서 모두 본문이 채워진다
+  const href = 'sms:01071113895?&body=' + encodeURIComponent(text);
+  $('msg').textContent = text;
+  $('sms').href = href;
+  $('form').hidden = true;
+  $('done').hidden = false;
+  scrollTo(0, 0);
+  $('done-h').focus();
+  location.href = href;
+});
+
+$('back').addEventListener('click', () => { $('done').hidden = true; $('form').hidden = false; });
+
+$('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('msg').textContent);
+    $('copy').textContent = '복사했습니다';
+  } catch {
+    getSelection().selectAllChildren($('msg'));
+    $('copy').textContent = '위 내용을 길게 눌러 복사해 주세요';
+  }
+});
+</script>
+</body></html>
