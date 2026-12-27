@@ -70,7 +70,7 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
       <div><label for="date1">1지망</label><input type="date" id="date1"></div>
       <div><label for="date2">2지망</label><input type="date" id="date2"></div>
     </div>
-    <p class="hint">비워 두면 상담 후 정합니다 · 일요일 휴무</p><p class="err" id="e-date" role="alert"></p>
+    <p class="hint">비워 두면 상담 후 정합니다 · 설 연휴(2월 6~8일) 휴무</p><p class="err" id="e-date" role="alert"></p>
   </fieldset>
   <button class="go" type="submit">신청 문자 보내기</button>
   <p class="after">문자 창이 열리면 전송을 눌러 주세요</p>
@@ -89,6 +89,7 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 <script>
 const APT = '지제더샵센트럴파크 3단지';
 const LAST_DAY = '2027-02-28';
+const HOLIDAYS = ['2027-02-06', '2027-02-07', '2027-02-08']; // 설 연휴
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const now = new Date();
@@ -105,7 +106,7 @@ function dateError(v) {
   if (!v) return '';
   if (v < today) return '오늘 이후 날짜를 골라 주세요';
   if (v > LAST_DAY) return '2월 28일까지의 날짜를 골라 주세요';
-  return parseDate(v).getDay() === 0 ? '일요일은 휴무입니다. 다른 날짜를 골라 주세요' : '';
+  return HOLIDAYS.includes(v) ? '설 연휴는 휴무입니다. 다른 날짜를 골라 주세요' : '';
 }
 
 function dateText(v) {
