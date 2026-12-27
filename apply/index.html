@@ -73,7 +73,7 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
     </div>
     <p class="hint">비워 두면 상담 후 정합니다 · 설 연휴(2월 6~8일) 휴무</p><p class="err" id="e-date" role="alert"></p>
   </fieldset>
-  <button class="go" type="submit">신청 문자 보내기</button>
+  <a class="btn go" id="send" href="sms:01071113895" role="button">신청 문자 보내기</a>
   <p class="after">문자 창이 열리면 전송을 눌러 주세요</p>
 </form>
 
@@ -92,7 +92,6 @@ const PHONE = '01071113895';
 const ANDROID = /Android/i.test(navigator.userAgent);
 const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 const MOBILE = ANDROID || IOS;
-let timer;
 const LAST_DAY = '2027-02-28';
 const HOLIDAYS = ['2027-02-06', '2027-02-07', '2027-02-08']; // 설 연휴
 const $ = id => document.getElementById(id);
@@ -146,41 +145,34 @@ function showGuide(title, text) {
   $('done-h').focus({ preventScroll: true });
 }
 
-$('form').addEventListener('submit', e => {
-  e.preventDefault();
+// 링크를 직접 눌러 여는 방식이라야 휴대폰 브라우저가 문자 앱을 막지 않는다
+$('send').addEventListener('click', e => {
   const text = check();
-  if (!text) return;
-  const body = encodeURIComponent(text);
-  $('msg').textContent = text;
+  if (!text) { e.preventDefault(); return; }
   // 아이폰은 "&body=", 안드로이드는 "?body=" 형식에서 본문이 채워진다
-  $('sms').href = `sms:${PHONE}${IOS ? '&' : '?'}body=${body}`;
+  const href = `sms:${PHONE}${IOS ? '&' : '?'}body=${encodeURIComponent(text)}`;
+  $('send').href = $('sms').href = href;
+  $('msg').textContent = text;
   $('sms').hidden = !MOBILE;
+  if (!MOBILE) e.preventDefault();
+  setTimeout(() => showDone(), MOBILE ? 400 : 0);
+});
+
+$('form').addEventListener('submit', e => { e.preventDefault(); $('send').click(); });
+
+function showDone() {
   $('form').hidden = true;
   $('done').hidden = false;
   scrollTo(0, 0);
-  if (!MOBILE) {
-    showGuide('휴대폰에서 신청해 주세요', '컴퓨터에서는 문자 창이 열리지 않습니다.');
-    return;
-  }
-  showGuide('문자 창에서 전송을 눌러 주세요', '전송해야 신청이 접수됩니다.');
-  location.href = $('sms').href;
-  // 문자 앱으로 넘어가면 화면이 가려진다. 그대로 보이면 열리지 않은 것이다
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    if (document.hidden) return;
-    showGuide('문자 보내기를 눌러 주세요', '문자 창에서 전송해야 신청이 접수됩니다.');
-    // sms: 링크를 막는 안드로이드 앱 안 브라우저에서는 다른 형식으로 다시 연다
-    if (ANDROID) $('sms').href = `intent:${PHONE}?body=${body}#Intent;scheme=smsto;action=android.intent.action.SENDTO;end`;
-  }, 2500);
-});
-
-document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); });
+  if (MOBILE) showGuide('문자 창에서 전송을 눌러 주세요', '전송해야 신청이 접수됩니다.');
+  else showGuide('휴대폰에서 신청해 주세요', '컴퓨터에서는 문자 창이 열리지 않습니다.');
+}
 
 $('form').addEventListener('input', e => {
   const err = e.target.closest('.f').querySelector('.err');
   if (err) err.textContent = '';
 });
 
-$('back').addEventListener('click', () => { clearTimeout(timer); $('done').hidden = true; $('form').hidden = false; });
+$('back').addEventListener('click', () => { $('done').hidden = true; $('form').hidden = false; });
 </script>
 </body></html>
