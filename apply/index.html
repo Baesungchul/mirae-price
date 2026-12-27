@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>천장형 에어컨 청소 공동구매 신청 | 미래솔루션</title>
-<meta name="description" content="지제더샵센트럴파크 3단지 천장형 에어컨 청소 공동구매 신청. 미래솔루션 010-7111-3895">
+<meta name="description" content="아파트 천장형 에어컨 청소 공동구매 신청. 미래솔루션 010-7111-3895">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#f1f1f3;color:#26272b;line-height:1.45;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -45,9 +45,10 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 .done pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f1f3;border-radius:10px;padding:14px 16px;margin:16px 0}
 [hidden]{display:none!important}
 </style></head><body><div class="wrap">
-<header><p>지제더샵센트럴파크 3단지 공동구매</p><h1>천장형 에어컨 청소 신청</h1><div class="dl">2027년 2월 28일 작업까지 할인</div></header>
+<header><p>우리 아파트 공동구매</p><h1>천장형 에어컨 청소 신청</h1><div class="dl">2027년 2월 28일 작업까지 할인</div></header>
 
 <form id="form" novalidate>
+  <div class="f"><label for="apt">아파트 이름과 단지</label><input type="text" id="apt" maxlength="40" autocomplete="off"><p class="err" id="e-apt" role="alert"></p></div>
   <div class="f">
     <div class="two">
       <div><label for="dong">동</label><input type="text" id="dong" inputmode="numeric" maxlength="6" autocomplete="off"></div>
@@ -87,7 +88,6 @@ button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;fo
 </div>
 </div>
 <script>
-const APT = '지제더샵센트럴파크 3단지';
 const PHONE = '01071113895';
 const ANDROID = /Android/i.test(navigator.userAgent);
 const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -119,6 +119,7 @@ function dateText(v) {
 }
 
 function check() {
+  const apt = $('apt').value.trim();
   const dong = $('dong').value.trim().replace(/동$/, '');
   const ho = $('ho').value.trim().replace(/호$/, '');
   const cnt = document.querySelector('[name=cnt]:checked');
@@ -127,6 +128,7 @@ function check() {
   const err1 = dateError(d1);
   const err2 = dateError(d2) || (d1 && d1 === d2 ? '1지망과 다른 날짜를 골라 주세요' : '');
   const errors = [
+    ['apt', apt ? '' : '아파트 이름을 적어 주세요', $('apt')],
     ['dong', dong && ho ? '' : '동과 호수를 적어 주세요', dong ? $('ho') : $('dong')],
     ['cnt', cnt ? '' : '대수를 골라 주세요', document.querySelector('[name=cnt]')],
     ['date', err1 || err2, err1 ? $('date1') : $('date2')],
@@ -136,7 +138,7 @@ function check() {
   if (first) { first[2].focus(); return null; }
   const dates = [d1, d2].filter(Boolean);
   const when = dates.length ? dates.map((d, i) => `희망 ${i + 1}지망: ${dateText(d)}`).join('\n') : '희망 날짜: 상담 후 결정';
-  return `[공동구매 신청]\n아파트: ${APT}\n동호수: ${dong}동 ${ho}호\n에어컨: 천장형 ${cnt.value}\n${when}`;
+  return `[공동구매 신청]\n아파트: ${apt}\n동호수: ${dong}동 ${ho}호\n에어컨: 천장형 ${cnt.value}\n${when}`;
 }
 
 function showGuide(title, text) {
