@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에어컨·세탁기 청소 예약 | 미래솔루션</title>
+<meta name="description" content="가격 확인하고 문자로 바로 예약하세요">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="미래솔루션">
+<meta property="og:title" content="에어컨·세탁기 청소 예약">
+<meta property="og:description" content="가격 확인하고 문자로 바로 예약하세요">
+<meta property="og:url" content="https://baesungchul.github.io/mirae-price/r/">
+<meta property="og:image" content="https://baesungchul.github.io/mirae-price/r/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#eef4fa;color:#14264a;line-height:1.45;word-break:keep-all;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;background:#fff;min-height:100vh}
+header{background:#17345f;color:#fff;padding:26px 20px 24px}
+header p{color:#a9d3f5;font-weight:700;font-size:16px}
+h1{font-size:28px;font-weight:900;letter-spacing:-.5px}
+.dl{font-size:17px;font-weight:700;margin-top:4px}
+form,.done{padding:22px 20px 32px}
+label,legend{display:block;font-weight:800;font-size:17px;margin-bottom:8px}
+fieldset{border:0}
+.f{margin-bottom:24px}
+#items legend{font-size:20px;font-weight:900;margin-bottom:0}
+textarea,input[type=date]{width:100%;border:1.5px solid #7d8ea6;border-radius:10px;font:inherit;background:#fff;color:inherit;-webkit-appearance:none;appearance:none}
+textarea{display:block;height:80px;padding:12px 14px;font-size:18px;line-height:1.4;resize:none}
+input[type=date]{height:54px;min-width:0;padding:0 10px;font-size:16px}
+:focus-visible{outline:3px solid #4f9fdc;outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>div{min-width:0}
+.two label{font-size:15px;margin-bottom:5px}
+@media(max-width:359px){.two{grid-template-columns:1fr}}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #d5dfeb}
+.info{min-width:0}
+.n{font-size:17px;font-weight:700}
+.p{color:#b3261e;font-weight:900;font-size:18px}
+.item small{display:block;font-size:14px;color:#4f6480}
+.step{display:flex;align-items:center;flex:none}
+.step button{width:44px;height:44px;padding:0;border:1.5px solid #7d8ea6;border-radius:10px;background:#fff;color:#14264a;font-size:24px;line-height:1}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{width:38px;text-align:center;font-size:19px;font-weight:800}
+.on .step output{color:#b3261e}
+.item input{width:28px;height:28px;margin:8px;accent-color:#17345f;flex:none}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#eef4fa;border-radius:10px;padding:14px 16px;font-weight:800;font-size:17px}
+.sum b{font-size:22px;font-weight:900;color:#b3261e;text-align:right}
+.hint{font-size:14px;color:#4f6480;margin-top:7px}
+.err{color:#b3261e;font-weight:700;font-size:15px;margin-top:7px}
+.err:empty{display:none}
+#e-items{margin:-12px 0 24px}
+button,.btn{display:block;width:100%;border:0;border-radius:12px;font:inherit;font-weight:900;font-size:19px;padding:17px 10px;text-align:center;text-decoration:none;cursor:pointer}
+.go{background:#f7a357;color:#14264a;margin-top:16px}
+.sec{background:#e1e9f3;color:#14264a;font-size:17px;padding:14px 10px;margin-top:10px}
+.after{text-align:center;font-size:15px;color:#4f6480;margin-top:10px}
+.done h2{font-size:22px;margin-bottom:6px}
+.done h2:focus{outline:0}
+.done pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4fa;border-radius:10px;padding:14px 16px;margin-top:16px}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<header><p>미래솔루션</p><h1>에어컨·세탁기 청소 예약</h1><div class="dl" id="sale"></div></header>
+
+<form id="form" novalidate>
+  <div class="f"><label for="addr">주소</label><textarea id="addr" rows="2" maxlength="100" autocomplete="street-address" aria-describedby="h-addr e-addr"></textarea><p class="hint" id="h-addr">동·호수까지 적어 주세요</p><p class="err" id="e-addr" role="alert"></p></div>
+  <div id="items"></div>
+  <p class="err" id="e-items" role="alert"></p>
+  <fieldset class="f"><legend>희망 날짜</legend>
+    <div class="two">
+      <div><label for="date1">1지망</label><input type="date" id="date1"></div>
+      <div><label for="date2">2지망</label><input type="date" id="date2"></div>
+    </div>
+    <p class="hint">비워 두면 상담 후 정합니다 · 설날·추석 연휴 휴무</p>
+    <p class="err" id="e-date" role="alert"></p>
+  </fieldset>
+  <div class="sum"><span>예상 금액</span><b id="total" aria-live="polite"></b></div>
+  <p class="hint">기종과 현장에 따라 추가금이 있을 수 있습니다</p>
+  <a class="btn go" id="send" href="sms:01087857662">신청 문자 보내기</a>
+  <p class="after">문자 창이 열리면 전송을 눌러 주세요</p>
+</form>
+
+<div class="done" id="done" hidden>
+  <h2 id="done-h" tabindex="-1"></h2>
+  <p id="done-p"></p>
+  <pre id="msg"></pre>
+  <a class="btn go" id="sms" href="sms:01087857662">문자 보내기</a>
+  <button class="sec" type="button" id="back">내용 수정</button>
+  <p class="after">문자가 안 열리면 위 내용을<br><b>010-8785-7662</b>로 보내 주세요</p>
+</div>
+</div>
+<script>
+const PHONE = '01087857662';
+const SALE_END = '2027-02-28'; // 이 날짜 뒤에는 에어컨이 정가로 바뀐다
+const HOLIDAYS = ['2027-02-06', '2027-02-07', '2027-02-08', '2027-09-14', '2027-09-15', '2027-09-16']; // 설날, 추석 연휴
+
+// 가격은 만원 단위. 배열은 1대부터의 묶음 가격이고 그보다 많으면 상담
+const GROUPS = [
+  ['에어컨', [
+    { name: '벽걸이 에어컨', sale: 6, price: 8 },
+    { name: '스탠드 에어컨', sale: 9, price: 12, note: '상위기종 2~3만원 추가' },
+    { name: '투인원 에어컨', sale: 14, price: 18, note: '상위기종 2~3만원 추가' },
+    { name: '천장형 1WAY', sale: [6, 12, 16, 20], price: [8, 15, 22, 28], note: '거실형·고층 추가금' },
+    { name: '천장형 4WAY', sale: 12, price: 15, note: '층고 3m 이상·상가·음식점 추가금' },
+    { name: '냉매 점검·충전', ask: true },
+  ]],
+  ['세탁기', [
+    { name: '통돌이 세탁기', price: 9 },
+    { name: '드럼세탁기', price: 12 },
+    { name: '2단 드럼세탁기', price: 14 },
+  ]],
+  ['건조기', [
+    { name: '건조기', price: 15 },
+    { name: '2단 건조기', price: 17 },
+  ]],
+];
+const ITEMS = GROUPS.flatMap(g => g[1]);
+
+const UA = navigator.userAgent;
+const IOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const MOBILE = IOS || /Android/i.test(UA);
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const now = new Date();
+const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+$('date1').min = $('date2').min = today;
+
+function el(tag, cls = '', text = '') {
+  const e = document.createElement(tag);
+  e.className = cls;
+  e.textContent = text;
+  return e;
+}
+
+function stepper(item) {
+  const step = el('div', 'step');
+  const button = (text, label, d) => {
+    const b = el('button', '', text);
+    b.type = 'button';
+    b.setAttribute('aria-label', `${item.name} ${label}`);
+    b.addEventListener('click', () => { item.qty = Math.min(20, Math.max(0, item.qty + d)); render(); });
+    return b;
+  };
+  item.minus = button('−', '빼기', -1);
+  item.out = el('output');
+  step.append(item.minus, item.out, button('+', '더하기', 1));
+  return step;
+}
+
+function checkbox(item) {
+  const box = el('input');
+  box.type = 'checkbox';
+  box.setAttribute('aria-label', item.name);
+  box.addEventListener('change', () => { item.qty = box.checked ? 1 : 0; render(); });
+  return box;
+}
+
+GROUPS.forEach(([title, items]) => {
+  const set = el('fieldset', 'f');
+  set.append(el('legend', '', title));
+  items.forEach(item => {
+    item.qty = 0;
+    item.row = el('div', 'item');
+    const info = el('div', 'info');
+    info.append(el('div', 'n', item.name), item.priceEl = el('div', 'p'));
+    if (Array.isArray(item.price)) info.append(item.tiersEl = el('small'));
+    if (item.note) info.append(el('small', '', item.note));
+    item.row.append(info, item.ask ? checkbox(item) : stepper(item));
+    set.append(item.row);
+  });
+  $('items').append(set);
+});
+
+const onSale = () => [today, $('date1').value, $('date2').value].every(d => d <= SALE_END);
+const priceOf = item => (onSale() && item.sale) || item.price;
+const won = n => n === null ? '상담' : `${n}만원`;
+
+// 금액을 정할 수 없으면(상담) null
+function cost(item) {
+  if (item.ask) return null;
+  const price = priceOf(item);
+  return Array.isArray(price) ? price[item.qty - 1] ?? null : price * item.qty;
+}
+
+function totalText() {
+  const costs = ITEMS.filter(i => i.qty).map(cost);
+  const sum = costs.reduce((a, b) => a + b, 0);
+  if (!costs.includes(null)) return won(sum);
+  return sum ? `${won(sum)} + 상담` : '상담';
+}
+
+function render() {
+  $('sale').textContent = onSale() ? '에어컨은 2월까지 특가 적용' : today <= SALE_END ? '3월부터는 에어컨 정가 적용' : '';
+  ITEMS.forEach(item => {
+    const price = priceOf(item);
+    item.priceEl.textContent = item.ask ? '상담' : item.tiersEl ? `1대 ${won(price[0])}` : won(price);
+    if (item.tiersEl) item.tiersEl.textContent = price.slice(1).map((p, i) => `${i + 2}대 ${p}만`).join(' · ');
+    item.row.classList.toggle('on', item.qty > 0);
+    if (item.out) {
+      item.out.textContent = item.qty;
+      item.minus.disabled = !item.qty;
+    }
+  });
+  $('total').textContent = totalText();
+  if (ITEMS.some(i => i.qty)) $('e-items').textContent = '';
+}
+render();
+
+function dateError(v) {
+  if (!v) return '';
+  if (v < today) return '오늘 이후 날짜를 골라 주세요';
+  return HOLIDAYS.includes(v) ? '명절 연휴는 휴무입니다. 다른 날짜를 골라 주세요' : '';
+}
+
+function dateText(v) {
+  const [y, m, d] = v.split('-').map(Number);
+  return `${m}월 ${d}일 (${'일월화수목금토'[new Date(y, m - 1, d).getDay()]})`;
+}
+
+function check() {
+  const addr = $('addr').value.trim().replace(/\s+/g, ' ');
+  const picked = ITEMS.filter(i => i.qty);
+  const d1 = $('date1').value;
+  const d2 = $('date2').value;
+  const err1 = dateError(d1);
+  const err2 = dateError(d2) || (d1 && d1 === d2 ? '1지망과 다른 날짜를 골라 주세요' : '');
+  const errors = [
+    ['addr', addr ? '' : '주소를 적어 주세요', $('addr')],
+    ['items', picked.length ? '' : '청소할 제품을 골라 주세요', document.querySelector('.step button:not(:disabled)')],
+    ['date', err1 || err2, err1 ? $('date1') : $('date2')],
+  ];
+  errors.forEach(([id, text]) => { $('e-' + id).textContent = text; });
+  const first = errors.find(e => e[1]);
+  if (first) {
+    first[2].focus({ preventScroll: true });
+    $('e-' + first[0]).scrollIntoView({ block: 'center' });
+    return null;
+  }
+  const lines = picked.map(i => i.ask ? `${i.name}: 상담` : `${i.name} ${i.qty}대: ${won(cost(i))}`);
+  const dates = [d1, d2].filter(Boolean);
+  const when = dates.length ? dates.map((d, i) => `희망 ${i + 1}지망: ${dateText(d)}`) : ['희망 날짜: 상담 후 결정'];
+  return ['[청소 예약 신청]', `주소: ${addr}`, ...lines, `예상 금액: ${totalText()}`, ...when].join('\n');
+}
+
+// 링크를 직접 눌러 여는 방식이라야 휴대폰 브라우저가 문자 앱을 막지 않는다
+$('send').addEventListener('click', e => {
+  const text = check();
+  if (!text) { e.preventDefault(); return; }
+  // 아이폰은 "&body=", 안드로이드는 "?body=" 형식에서 본문이 채워진다
+  $('send').href = $('sms').href = `sms:${PHONE}${IOS ? '&' : '?'}body=${encodeURIComponent(text)}`;
+  $('msg').textContent = text;
+  $('sms').hidden = !MOBILE;
+  if (!MOBILE) e.preventDefault();
+  setTimeout(showDone, MOBILE ? 400 : 0);
+});
+
+$('form').addEventListener('submit', e => { e.preventDefault(); $('send').click(); });
+
+function showDone() {
+  $('form').hidden = true;
+  $('done').hidden = false;
+  scrollTo(0, 0);
+  $('done-h').textContent = MOBILE ? '문자 창에서 전송을 눌러 주세요' : '휴대폰에서 신청해 주세요';
+  $('done-p').textContent = MOBILE ? '전송해야 신청이 접수됩니다.' : '컴퓨터에서는 문자 창이 열리지 않습니다.';
+  $('done-h').focus({ preventScroll: true });
+}
+
+$('addr').addEventListener('input', () => { $('e-addr').textContent = ''; });
+['date1', 'date2'].forEach(id => $(id).addEventListener('input', () => { $('e-date').textContent = ''; render(); }));
+$('back').addEventListener('click', () => { $('done').hidden = true; $('form').hidden = false; });
+</script>
+</body></html>
